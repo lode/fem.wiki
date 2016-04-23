@@ -1,3 +1,8 @@
+The mysql component lets you connect to the database.
+
+**Note:** even though its name is mysql, it does use the mysql**i** extension.
+
+
 # Quick example
 
 ``` php
