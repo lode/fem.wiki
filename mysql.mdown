@@ -124,7 +124,7 @@ fem\mysql::query($sql_for_db2);
 
 ### Configure login
 
-There are three ways to supply the login details.
+There are four ways to supply the login details.
 
 ##### Environment
 
@@ -141,6 +141,22 @@ user = "username"
 pass = "password base64 encoded"
 name = "database"
 port = 3306
+```
+
+##### (Re-)Connect
+
+Supply an array with all details to [`connect()`](#connecting).
+
+``` php
+$config = [
+	'host' => $hostname,
+	'user' => $username,
+	'pass' => $password,
+	'name' => $database,
+	'port' => $port,
+];
+
+fem\mysql::connect($config);
 ```
 
 ##### Custom
@@ -187,7 +203,7 @@ $message = fem\mysql::$error_message;
 # Syntax
 
 ``` php
-void connect() // see Configure login for details.
+void connect(array $config=null) // see Configure login for details.
 ```
 
 ``` php
