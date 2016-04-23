@@ -43,7 +43,8 @@ var_dump($user); // array('id' => 42, 'name' => '...')
 ### Select multiple records
 
 ``` php
-$users = fem\mysql::select('array', "SELECT * FROM `users` WHERE `status` = 'active';");
+$sql = "SELECT * FROM `users` WHERE `status` = 'active';";
+$users = fem\mysql::select('array', $sql);
 var_dump($users); // array(array('id' => 42, 'name' => '...'), ..)
 
 var_dump(fem\mysql::$num_rows); // int(42)
@@ -65,7 +66,7 @@ var_dump(fem\mysql::$insert_id); // int(42)
 ``` php
 $sql = "
 	UPDATE `users`
-		 SET `name` = '%s'
+	   SET `name` = '%s'
 	 WHERE `id` = %d
 ;";
 $binds = ['Zaphod Beeblebrox', 42];
@@ -81,7 +82,8 @@ var_dump(fem\mysql::$affected_rows); // int(1)
 ### Select a single value
 
 ``` php
-$count = fem\mysql::select('field', "SELECT COUNT(`id`) FROM `users` WHERE `status` = 'active';");
+$sql = "SELECT COUNT(`id`) FROM `users` WHERE `status` = 'active';";
+$count = fem\mysql::select('field', $sql);
 var_dump($count); // int(42)
 ```
 
