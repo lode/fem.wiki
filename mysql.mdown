@@ -36,6 +36,7 @@ It is best placed in `public_html/index.php`.
 
 ``` php
 $user = fem\mysql::select('row', "SELECT * FROM `users` WHERE `id` = %d;", [42]);
+
 var_dump($user); // array('id' => 42, 'name' => '...')
 ```
 
@@ -45,8 +46,8 @@ var_dump($user); // array('id' => 42, 'name' => '...')
 ``` php
 $sql = "SELECT * FROM `users` WHERE `status` = 'active';";
 $users = fem\mysql::select('array', $sql);
-var_dump($users); // array(array('id' => 42, 'name' => '...'), ..)
 
+var_dump($users); // array(array('id' => 42, 'name' => '...'), ..)
 var_dump(fem\mysql::$num_rows); // int(42)
 ```
 
@@ -84,6 +85,7 @@ var_dump(fem\mysql::$affected_rows); // int(1)
 ``` php
 $sql = "SELECT COUNT(`id`) FROM `users` WHERE `status` = 'active';";
 $count = fem\mysql::select('field', $sql);
+
 var_dump($count); // int(42)
 ```
 
