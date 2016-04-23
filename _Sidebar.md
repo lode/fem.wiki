@@ -1,20 +1,19 @@
 - [[Home]]
-- Components
-  - Basics
-    - [[mysql]]
-    - [[page]]
-    - [[routing]]
-    - [[exception]]
-  - Extras
-    - [[build]]
-    - [[email]]
-    - [[request]]
-    - [[response]]
-    - [[string]]
-  - Users
-    - [[login]]
-    - [[session]]
-  - Advanced
-    - [[bootstrap]]
-    - [[mustache]]
-    - [[resources]]
+- Basics
+	- [[mysql]]
+	- [[page]]
+	- [[routing]]
+	- [[exception]]
+- Extras
+	- [[build]]
+	- [[email]]
+	- [[request]]
+	- [[response]]
+	- [[string]]
+- Users
+	- [[login]]
+	- [[session]]
+- Advanced
+	- [[bootstrap]]
+	- [[mustache]]
+	- [[resources]]
