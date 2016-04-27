@@ -2,26 +2,27 @@
 
 #### Basics
 
-- [[mysql|mysql]]
-- [[page|page]]
-- [[routing|routing]]
-- [[exception|exception]]
+- [[routing]]
+- [[page]]
+- [[mysql]]
+- [[directory structure]]
 
 #### Extras
 
-- [[build|build]]
-- [[email|email]]
-- [[request|request]]
-- [[response|response]]
-- [[string|string]]
+- [[request]]
+- [[response]]
+- [[exception]]
+- [[email]]
+- [[string]]
+- [[build]]
 
 #### Users
 
-- [[login|login]] (via password, token, or oauth provider)
-- [[session|session]]
+- [[login]] (via password, token, or oauth provider)
+- [[session]]
 
 #### Advanced
 
-- [[bootstrap|bootstrap]]
-- [[mustache|mustache]]
-- [[resources|resources]]
+- [[bootstrap]]
+- [[mustache]]
+- [[resources]]

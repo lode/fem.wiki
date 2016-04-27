@@ -12,7 +12,7 @@ The mysql component lets you connect to the database.
 	- [Configure login](#configure-login)
 	- [Error handling](#error-handling)
 - [Syntax](#syntax)
-- [Arguments](#arguments)
+	- [Arguments](#arguments)
 - [Remarks](#remarks)
 	- [Escaping](#escaping)
 	- [Safe queries protection](#safe-queries-protection)
@@ -226,8 +226,7 @@ mysqli get_connection_object()
 void set_connection_object(mysqli $connection);
 ```
 
-
-# Arguments
+### Arguments
 
 | Argument | Method | Details |
 | --------- | --------- | ------- |

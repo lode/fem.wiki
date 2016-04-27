@@ -1,15 +1,16 @@
 - [[Home]]
 - Basics
-	- [[mysql]]
-	- [[page]]
 	- [[routing]]
-	- [[exception]]
+	- [[page]]
+	- [[mysql]]
+	- [[directory structure]]
 - Extras
-	- [[build]]
-	- [[email]]
 	- [[request]]
 	- [[response]]
+	- [[exception]]
+	- [[email]]
 	- [[string]]
+	- [[build]]
 - Users
 	- [[login]]
 	- [[session]]
