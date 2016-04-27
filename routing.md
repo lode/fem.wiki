@@ -221,6 +221,6 @@ Every handler (whether it's a file, method, or closure), gets passed three argum
 
 | Argument | Details |
 | --------- | ------- |
-| `$url` | The path of the url, exclusing the leading slash. I.e. `/foo/bar` gives `foo/bar`. Also see [[request|`fem\request::get_url()`]]. |
-| `$method` | The method used, one of `GET`, `PUT`, `POST`, `PATCH`, `DELETE`, `OPTIONS`, `HEAD`. Also see [[request|`fem\request::get_method()`]]. |
-| `$arguments` | An array of variables from subpattern in the custom route regular expressions. I.e. a route `order/(?<id>[0-9]+)` gives you an `$arguments` like `array('id' => 42)`. **Note:** query string arguments are just fetched via `$_GET`. POST data via `$_POST` or [[request|`fem\request::get_data()`]]. |
+| `$url` | The path of the url, exclusing the leading slash. I.e. `/foo/bar` gives `foo/bar`. Also see [[fem\request::get_url()|request]]. |
+| `$method` | The method used, one of `GET`, `PUT`, `POST`, `PATCH`, `DELETE`, `OPTIONS`, `HEAD`. Also see [[fem\request::get_method()|request]]. |
+| `$arguments` | An array of variables from subpattern in the custom route regular expressions. I.e. a route `order/(?<id>[0-9]+)` gives you an `$arguments` like `array('id' => 42)`. **Note:** query string arguments are just fetched via `$_GET`. POST data via `$_POST` or [[fem\request::get_data()|request]]. |
