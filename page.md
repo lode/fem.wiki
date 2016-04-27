@@ -27,13 +27,17 @@ $page = new fem\page('Home');
 $page->show('home', $template_data);
 ```
 
+This will load a template from `application/templates/home.html` and use [[mustache]] to render it.
+
 
 ### Render a static template
 
 ``` php
 $page = new fem\page();
-$page->show('name_of_the_template');
+$page->show('some_group/a_template');
 ```
+
+This will load a template from `application/templates/some_group/a_template.html`.
 
 
 ### Set browser title
