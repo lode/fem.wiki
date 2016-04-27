@@ -13,7 +13,6 @@ But if you want, you can use whatever structure you want.
 	- [Disable auto instantiation](#disable-auto-instantiation)
 	- [Set another base path instead of controllers](#set-another-base-path-instead-of-controllers)
 - [Syntax](#syntax)
-	- [Arguments](#arguments)
 - [Remarks](#remarks)
 	- [Allowed characters](#allowed-characters)
 
@@ -201,12 +200,9 @@ Also, in your `index.php`, change `new \alsvanzelf\fem\routing();` to `new \proj
 
 # Syntax
 
-_todo_
+Except for the constructor called by your `index.php`, no methods are public.
 
-
-### Arguments
-
-_todo_
+Most methods are protected and can be extended, see the various examples and the routing file itself.
 
 
 # Remarks
