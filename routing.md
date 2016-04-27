@@ -15,6 +15,7 @@ But if you want, you can use whatever structure you want.
 - [Syntax](#syntax)
 - [Remarks](#remarks)
 	- [Allowed characters](#allowed-characters)
+	- [Passed arguments](#passed-arguments)
 
 
 # Basics
@@ -213,3 +214,13 @@ In general, any character which a browser accepts is allowed as part of the rout
 
 - The [Default mapping to controllers](#default-mapping-to-controllers) only allow alphanumeric characters, underscore, dash, and slash (`a-zA-Z0-9/_-`).
 - When you [Defined custom routes](#define-custom-routes), you'll need to escape certain characters as the route is seen as part of a regular expression (`{^'.$route.'$}`).
+
+### Passed arguments
+
+Every handler (whether it's a file, method, or closure), gets passed three arguments from the request:
+
+| Argument | Details |
+| --------- | ------- |
+| `$url` | The path of the url, exclusing the leading slash. I.e. `/foo/bar` gives `foo/bar`. Also see [[request|`fem\request::get_url()`]]. |
+| `$method` | The method used, one of `GET`, `PUT`, `POST`, `PATCH`, `DELETE`, `OPTIONS`, `HEAD`. Also see [[request|`fem\request::get_method()`]]. |
+| `$arguments` | An array of variables from subpattern in the custom route regular expressions. I.e. a route `order/(?<id>[0-9]+)` gives you an `$arguments` like `array('id' => 42)`. **Note:** query string arguments are just fetched via `$_GET`. POST data via `$_POST` or [[request|`fem\request::get_data()`]]. |
