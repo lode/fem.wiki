@@ -1,4 +1,5 @@
 - [[Home]]
+- [[Getting started]]
 - Basics
 	- [[routing]]
 	- [[page]]

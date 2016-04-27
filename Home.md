@@ -1,3 +1,6 @@
+See the basic [[Getting started]] also mentioned in the readme.
+
+
 ## Components
 
 #### Basics
