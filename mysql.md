@@ -21,7 +21,6 @@ The mysql component lets you connect to the database.
 
 # Basics
 
-
 ### Connecting
 
 ``` php
@@ -78,7 +77,6 @@ var_dump(fem\mysql::$affected_rows); // int(1)
 
 
 # Extras
-
 
 ### Select a single value
 
@@ -226,6 +224,7 @@ mysqli get_connection_object()
 void set_connection_object(mysqli $connection);
 ```
 
+
 ### Arguments
 
 | Argument | Method | Details |
@@ -241,12 +240,14 @@ void set_connection_object(mysqli $connection);
 
 Queries are automatically escaped if you supply values via the [`$binds`](#arguments) argument.
 
+
 ### Safe queries protection
 
 [`query()`](#insert-update-delete) is protecting you from executing unsafe `UPDATE` and `DELETE` statements.
 If they don't use a `WHERE` or `LIMIT` clause, they are blocked and an exception is thrown.
 
 If you need to execute a unsafe query, use [`raw()`](#raw-queries).
+
 
 ### MySQLi
 
