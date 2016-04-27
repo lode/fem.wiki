@@ -7,10 +7,11 @@ But if you want, you can use whatever structure you want.
 - [Extras](#extras)
 	- [Route to a method](#route-to-a-method)
 	- [Route to a closure](#route-to-a-closure)
+	- [Route to a file](#route-to-a-file)
 	- [Adjust default route](#adjust-default-route)
 	- [Catch-all unmatched routes](#catch-all-unmatched-routes)
-	- [Set another base path instead of controllers](#set-another-base-path-instead-of-controllers)
 	- [Disable auto instantiation](#disable-auto-instantiation)
+	- [Set another base path instead of controllers](#set-another-base-path-instead-of-controllers)
 - [Syntax](#syntax)
 	- [Arguments](#arguments)
 - [Remarks](#remarks)
@@ -26,6 +27,8 @@ I.e. `http://hostname/foo` will `require_once` the `application/controllers/foo.
 
 **Note:** this automatic mapping is fine for getting started, but you soon might need to [Define custom routes](#define-custom-routes).
 Also see the [Remarks](#remarks) for some caveats.
+
+**Note:** this will also auto instantiate a class with the same name, see [Disable auto instantiation](#disable-auto-instantiation).
 
 
 ### Define custom routes
@@ -68,7 +71,7 @@ or `example-rpoject/application/routing.php` for more examples.
 
 ### Route to a method
 
-In you [Defined custom routes](#define-custom-routes), use the method notation (`class->method`):
+If you [Defined custom routes](#define-custom-routes), use the method notation (`class->method`):
 
 ``` php
 $routes['GET']['foo'] = '\projectname\foo->bar';
@@ -87,11 +90,24 @@ $routes['GET']['foo'] = '\projectname\foo::bar';
 
 ### Route to a closure
 
-In you [Defined custom routes](#define-custom-routes), define a closure:
+If you [Defined custom routes](#define-custom-routes), define a closure:
 
 ``` php
 $routes['GET']['foo'] = function($url, $method, $arguments) { echo 'bar'; };
 ```
+
+
+### Route to a file
+
+If you [Defined custom routes](#define-custom-routes), don't use `->` or `::` to execute a file:
+
+``` php
+$routes['GET']['foo'] = 'anything_goes';
+```
+
+Which will load `anything_goes.php`.
+
+**Note:** this will also auto instantiate a class with the same name, see [Disable auto instantiation](#disable-auto-instantiation).
 
 
 ### Adjust default route
@@ -163,7 +179,24 @@ Also, in your `index.php`, change `new \alsvanzelf\fem\routing();` to `new \proj
 
 ### Set another base path instead of controllers
 
-_todo_
+If you use [Default mapping to controllers](#default-mapping-to-controllers), and/or [Route to a file](#route-to-a-file),
+a route is handled by files in the controllers directory.
+If you want to use a different directory, i.e. `application/viewmodels`, extend the class and set `$handler_base_path`.
+
+Make a `application/helpers/routing.php` file with the following contents:
+
+``` php
+<?php
+
+namespace projectname\helpers;
+use alsvanzelf\fem;
+
+class routing extends fem\routing {
+	protected $handler_base_path = 'viewmodels';
+}
+```
+
+Also, in your `index.php`, change `new \alsvanzelf\fem\routing();` to `new \projectname\routing();`
 
 
 # Syntax
